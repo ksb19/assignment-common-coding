@@ -1,0 +1,106 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom components */
+@layer components {
+  .btn {
+    @apply px-4 py-2 rounded-md font-medium transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2;
+  }
+  
+  .btn-primary {
+    @apply bg-blue-600 text-white hover:bg-blue-700 focus:ring-blue-500;
+  }
+  
+  .btn-secondary {
+    @apply bg-gray-600 text-white hover:bg-gray-700 focus:ring-gray-500;
+  }
+  
+  .btn-danger {
+    @apply bg-red-600 text-white hover:bg-red-700 focus:ring-red-500;
+  }
+  
+  .btn-outline {
+    @apply border border-gray-300 text-gray-700 bg-white hover:bg-gray-50 focus:ring-blue-500;
+  }
+  
+  .btn-small {
+    @apply px-3 py-1 text-sm;
+  }
+  
+  .input {
+    @apply px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500;
+  }
+  
+  .textarea {
+    @apply resize-vertical;
+  }
+  
+  .card {
+    @apply bg-white shadow rounded-lg p-6;
+  }
+  
+  .form-group {
+    @apply mb-4;
+  }
+  
+  .form-label {
+    @apply block text-sm font-medium text-gray-700 mb-1;
+  }
+  
+  .error-message {
+    @apply bg-red-50 border border-red-200 rounded-md p-4 text-red-700;
+  }
+  
+  .success-message {
+    @apply bg-green-50 border border-green-200 rounded-md p-4 text-green-700;
+  }
+  
+  .loading {
+    @apply text-center py-4 text-gray-600;
+  }
+  
+  .empty-state {
+    @apply text-center py-8 text-gray-500;
+  }
+}
+
+/* Dark theme styles */
+.dark-theme {
+  @apply bg-gray-900 text-white;
+}
+
+.dark-theme .card {
+  @apply bg-gray-800 text-white;
+}
+
+.dark-theme .input {
+  @apply bg-gray-700 border-gray-600 text-white;
+}
+
+.dark-theme .btn-outline {
+  @apply border-gray-600 text-gray-300 bg-gray-800 hover:bg-gray-700;
+}
+
+/* Custom animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in {
+  animation: fadeIn 0.3s ease-out;
+}
+
+/* Smooth transitions */
+* {
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
